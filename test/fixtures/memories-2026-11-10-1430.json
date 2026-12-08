@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "mem_pub01",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "最新交接：Qingning v2",
+      "text": "项目：Qingning v2。部署脚本已归到 scripts，下一步补检索回归。",
+      "tags": [
+        "handoff",
+        "交接"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794290400000,
+      "updatedAt": 1794290400000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub02",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "最新交接：Qingning v1",
+      "text": "项目：Qingning v1。以前 P0 的部署问题已修，旧交接保留。",
+      "tags": [
+        "handoff",
+        "交接"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793858400000,
+      "updatedAt": 1793858400000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub03",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "最新交接：Maple v1",
+      "text": "项目：Maple v1。另一个项目的旧交接，用于分组隔离测试。",
+      "tags": [
+        "handoff",
+        "交接"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1777010400000,
+      "updatedAt": 1777010400000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub04",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "微信桥的多气泡发送与回执",
+      "text": "微信桥支持多气泡、图片回执和发送超时保护。",
+      "tags": [
+        "wechat"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794117600000,
+      "updatedAt": 1794117600000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub05",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "部署脚本统一放 scripts 目录",
+      "text": "部署脚本统一放 scripts 目录，改完先跑测试再打包。",
+      "tags": [
+        "部署",
+        "脚本"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794031200000,
+      "updatedAt": 1794031200000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub06",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "项目现状：Qingning 本周进度",
+      "text": "自动提炼的项目现状，尚未人工确认。",
+      "tags": [
+        "status",
+        "现状"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "auto",
+      "createdAt": 1791698400000,
+      "updatedAt": 1791698400000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub07",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "压缩快照的生成与保留",
+      "text": "压缩快照只在归档时生成，不进入每轮注入。",
+      "tags": [
+        "compaction",
+        "snapshot"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "auto",
+      "createdAt": 1794204000000,
+      "updatedAt": 1794204000000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub08",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "青柠协议的约定与处理方式",
+      "text": "青柠协议：关于青柠协议怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "青柠协议"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794204000000,
+      "updatedAt": 1794204000000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub09",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "蓝鲸备份的约定与处理方式",
+      "text": "蓝鲸备份：关于蓝鲸备份怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "蓝鲸备份"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794117600000,
+      "updatedAt": 1794117600000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub10",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "纸飞机导出的约定与处理方式",
+      "text": "纸飞机导出：关于纸飞机导出怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "纸飞机导出"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794031200000,
+      "updatedAt": 1794031200000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub11",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "琥珀索引的约定与处理方式",
+      "text": "琥珀索引：关于琥珀索引怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "琥珀索引"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793944800000,
+      "updatedAt": 1793944800000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub12",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "星尘同步的约定与处理方式",
+      "text": "星尘同步：关于星尘同步怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "星尘同步"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793858400000,
+      "updatedAt": 1793858400000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub13",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "白鹭归档的约定与处理方式",
+      "text": "白鹭归档：关于白鹭归档怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "白鹭归档"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793772000000,
+      "updatedAt": 1793772000000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub14",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "松果提醒的约定与处理方式",
+      "text": "松果提醒：关于松果提醒怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "松果提醒"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793685600000,
+      "updatedAt": 1793685600000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub15",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "铜锣巡检的约定与处理方式",
+      "text": "铜锣巡检：关于铜锣巡检怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "铜锣巡检"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793599200000,
+      "updatedAt": 1793599200000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub16",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "雾灯告警的约定与处理方式",
+      "text": "雾灯告警：关于雾灯告警怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "雾灯告警"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793512800000,
+      "updatedAt": 1793512800000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub17",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "竹简笔记的约定与处理方式",
+      "text": "竹简笔记：关于竹简笔记怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "竹简笔记"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793426400000,
+      "updatedAt": 1793426400000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub18",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "贝壳预算的约定与处理方式",
+      "text": "贝壳预算：关于贝壳预算怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "贝壳预算"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793340000000,
+      "updatedAt": 1793340000000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub19",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "风筝路由的约定与处理方式",
+      "text": "风筝路由：关于风筝路由怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "风筝路由"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793253600000,
+      "updatedAt": 1793253600000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub20",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "萤火日志的约定与处理方式",
+      "text": "萤火日志：关于萤火日志怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "萤火日志"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793167200000,
+      "updatedAt": 1793167200000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub21",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "海盐缓存的约定与处理方式",
+      "text": "海盐缓存：关于海盐缓存怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "海盐缓存"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793080800000,
+      "updatedAt": 1793080800000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub22",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "山雀队列的约定与处理方式",
+      "text": "山雀队列：关于山雀队列怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "山雀队列"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1792994400000,
+      "updatedAt": 1792994400000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub23",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "月桂权限的约定与处理方式",
+      "text": "月桂权限：关于月桂权限怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "月桂权限"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1792908000000,
+      "updatedAt": 1792908000000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub24",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "陶土配置的约定与处理方式",
+      "text": "陶土配置：关于陶土配置怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "陶土配置"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1792821600000,
+      "updatedAt": 1792821600000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub25",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "灯塔迁移的约定与处理方式",
+      "text": "灯塔迁移：关于灯塔迁移怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "灯塔迁移"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1792735200000,
+      "updatedAt": 1792735200000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub26",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "雪松校验的约定与处理方式",
+      "text": "雪松校验：关于雪松校验怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "雪松校验"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1792648800000,
+      "updatedAt": 1792648800000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub27",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "石桥重试的约定与处理方式",
+      "text": "石桥重试：关于石桥重试怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "石桥重试"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1792562400000,
+      "updatedAt": 1792562400000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub28",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "稻穗统计的约定与处理方式",
+      "text": "稻穗统计：关于稻穗统计怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "稻穗统计"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794204000000,
+      "updatedAt": 1794204000000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub29",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "银线追踪的约定与处理方式",
+      "text": "银线追踪：关于银线追踪怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "银线追踪"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794117600000,
+      "updatedAt": 1794117600000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub30",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "木棉分组的约定与处理方式",
+      "text": "木棉分组：关于木棉分组怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "木棉分组"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1794031200000,
+      "updatedAt": 1794031200000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub31",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "潮汐索引的约定与处理方式",
+      "text": "潮汐索引：关于潮汐索引怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "潮汐索引"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793944800000,
+      "updatedAt": 1793944800000,
+      "useCount": 0,
+      "usedAt": 0
+    },
+    {
+      "id": "mem_pub32",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "晨雾订阅的约定与处理方式",
+      "text": "晨雾订阅：关于晨雾订阅怎么处理，按约定执行。这是合成示例记忆，不包含真实项目信息。",
+      "tags": [
+        "示例",
+        "晨雾订阅"
+      ],
+      "links": [],
+      "pinned": false,
+      "strength": 1,
+      "source": "manual",
+      "createdAt": 1793858400000,
+      "updatedAt": 1793858400000,
+      "useCount": 0,
+      "usedAt": 0
+    }
+  ]
+}

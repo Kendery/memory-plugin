@@ -1,0 +1,13 @@
+{
+  "format": "dsh-memory-grading-eval",
+  "version": 1,
+  "fixture": "goldset-memories.json",
+  "description": "P2-9 金标集正样本：固定记忆库 + 期望命中 + 可引用白名单。",
+  "queries": [
+    { "query": "部署脚本放哪个目录", "mustFind": ["mem_gold01"], "cite": ["mem_gold01"] },
+    { "query": "我喝咖啡加糖吗", "mustFind": ["mem_gold02"], "cite": ["mem_gold02"] },
+    { "query": "项目数据放哪里", "mustFind": ["mem_gold03"], "cite": ["mem_gold03"] },
+    { "query": "备份脚本修好了吗", "mustFind": ["mem_gold04"], "cite": ["mem_gold04"] },
+    { "query": "Windows 上用 npm 还是 pnpm", "mustFind": ["mem_gold05"], "cite": ["mem_gold05"] }
+  ]
+}

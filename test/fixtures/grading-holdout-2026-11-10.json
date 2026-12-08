@@ -1,0 +1,458 @@
+{
+  "format": "dsh-memory-grading-eval",
+  "version": 1,
+  "fixture": "memories-2026-11-10-1430.json",
+  "description": "合成 holdout 查询集：每个通用条目两条不同措辞。",
+  "queries": [
+    {
+      "query": "青柠协议怎么处理",
+      "cite": [
+        "mem_pub08"
+      ],
+      "mustFind": [
+        "mem_pub08"
+      ]
+    },
+    {
+      "query": "关于青柠协议",
+      "cite": [
+        "mem_pub08"
+      ],
+      "mustFind": [
+        "mem_pub08"
+      ]
+    },
+    {
+      "query": "蓝鲸备份怎么处理",
+      "cite": [
+        "mem_pub09"
+      ],
+      "mustFind": [
+        "mem_pub09"
+      ]
+    },
+    {
+      "query": "关于蓝鲸备份",
+      "cite": [
+        "mem_pub09"
+      ],
+      "mustFind": [
+        "mem_pub09"
+      ]
+    },
+    {
+      "query": "纸飞机导出怎么处理",
+      "cite": [
+        "mem_pub10"
+      ],
+      "mustFind": [
+        "mem_pub10"
+      ]
+    },
+    {
+      "query": "关于纸飞机导出",
+      "cite": [
+        "mem_pub10"
+      ],
+      "mustFind": [
+        "mem_pub10"
+      ]
+    },
+    {
+      "query": "琥珀索引怎么处理",
+      "cite": [
+        "mem_pub11"
+      ],
+      "mustFind": [
+        "mem_pub11"
+      ]
+    },
+    {
+      "query": "关于琥珀索引",
+      "cite": [
+        "mem_pub11"
+      ],
+      "mustFind": [
+        "mem_pub11"
+      ]
+    },
+    {
+      "query": "星尘同步怎么处理",
+      "cite": [
+        "mem_pub12"
+      ],
+      "mustFind": [
+        "mem_pub12"
+      ]
+    },
+    {
+      "query": "关于星尘同步",
+      "cite": [
+        "mem_pub12"
+      ],
+      "mustFind": [
+        "mem_pub12"
+      ]
+    },
+    {
+      "query": "白鹭归档怎么处理",
+      "cite": [
+        "mem_pub13"
+      ],
+      "mustFind": [
+        "mem_pub13"
+      ]
+    },
+    {
+      "query": "关于白鹭归档",
+      "cite": [
+        "mem_pub13"
+      ],
+      "mustFind": [
+        "mem_pub13"
+      ]
+    },
+    {
+      "query": "松果提醒怎么处理",
+      "cite": [
+        "mem_pub14"
+      ],
+      "mustFind": [
+        "mem_pub14"
+      ]
+    },
+    {
+      "query": "关于松果提醒",
+      "cite": [
+        "mem_pub14"
+      ],
+      "mustFind": [
+        "mem_pub14"
+      ]
+    },
+    {
+      "query": "铜锣巡检怎么处理",
+      "cite": [
+        "mem_pub15"
+      ],
+      "mustFind": [
+        "mem_pub15"
+      ]
+    },
+    {
+      "query": "关于铜锣巡检",
+      "cite": [
+        "mem_pub15"
+      ],
+      "mustFind": [
+        "mem_pub15"
+      ]
+    },
+    {
+      "query": "雾灯告警怎么处理",
+      "cite": [
+        "mem_pub16"
+      ],
+      "mustFind": [
+        "mem_pub16"
+      ]
+    },
+    {
+      "query": "关于雾灯告警",
+      "cite": [
+        "mem_pub16"
+      ],
+      "mustFind": [
+        "mem_pub16"
+      ]
+    },
+    {
+      "query": "竹简笔记怎么处理",
+      "cite": [
+        "mem_pub17"
+      ],
+      "mustFind": [
+        "mem_pub17"
+      ]
+    },
+    {
+      "query": "关于竹简笔记",
+      "cite": [
+        "mem_pub17"
+      ],
+      "mustFind": [
+        "mem_pub17"
+      ]
+    },
+    {
+      "query": "贝壳预算怎么处理",
+      "cite": [
+        "mem_pub18"
+      ],
+      "mustFind": [
+        "mem_pub18"
+      ]
+    },
+    {
+      "query": "关于贝壳预算",
+      "cite": [
+        "mem_pub18"
+      ],
+      "mustFind": [
+        "mem_pub18"
+      ]
+    },
+    {
+      "query": "风筝路由怎么处理",
+      "cite": [
+        "mem_pub19"
+      ],
+      "mustFind": [
+        "mem_pub19"
+      ]
+    },
+    {
+      "query": "关于风筝路由",
+      "cite": [
+        "mem_pub19"
+      ],
+      "mustFind": [
+        "mem_pub19"
+      ]
+    },
+    {
+      "query": "萤火日志怎么处理",
+      "cite": [
+        "mem_pub20"
+      ],
+      "mustFind": [
+        "mem_pub20"
+      ]
+    },
+    {
+      "query": "关于萤火日志",
+      "cite": [
+        "mem_pub20"
+      ],
+      "mustFind": [
+        "mem_pub20"
+      ]
+    },
+    {
+      "query": "海盐缓存怎么处理",
+      "cite": [
+        "mem_pub21"
+      ],
+      "mustFind": [
+        "mem_pub21"
+      ]
+    },
+    {
+      "query": "关于海盐缓存",
+      "cite": [
+        "mem_pub21"
+      ],
+      "mustFind": [
+        "mem_pub21"
+      ]
+    },
+    {
+      "query": "山雀队列怎么处理",
+      "cite": [
+        "mem_pub22"
+      ],
+      "mustFind": [
+        "mem_pub22"
+      ]
+    },
+    {
+      "query": "关于山雀队列",
+      "cite": [
+        "mem_pub22"
+      ],
+      "mustFind": [
+        "mem_pub22"
+      ]
+    },
+    {
+      "query": "月桂权限怎么处理",
+      "cite": [
+        "mem_pub23"
+      ],
+      "mustFind": [
+        "mem_pub23"
+      ]
+    },
+    {
+      "query": "关于月桂权限",
+      "cite": [
+        "mem_pub23"
+      ],
+      "mustFind": [
+        "mem_pub23"
+      ]
+    },
+    {
+      "query": "陶土配置怎么处理",
+      "cite": [
+        "mem_pub24"
+      ],
+      "mustFind": [
+        "mem_pub24"
+      ]
+    },
+    {
+      "query": "关于陶土配置",
+      "cite": [
+        "mem_pub24"
+      ],
+      "mustFind": [
+        "mem_pub24"
+      ]
+    },
+    {
+      "query": "灯塔迁移怎么处理",
+      "cite": [
+        "mem_pub25"
+      ],
+      "mustFind": [
+        "mem_pub25"
+      ]
+    },
+    {
+      "query": "关于灯塔迁移",
+      "cite": [
+        "mem_pub25"
+      ],
+      "mustFind": [
+        "mem_pub25"
+      ]
+    },
+    {
+      "query": "雪松校验怎么处理",
+      "cite": [
+        "mem_pub26"
+      ],
+      "mustFind": [
+        "mem_pub26"
+      ]
+    },
+    {
+      "query": "关于雪松校验",
+      "cite": [
+        "mem_pub26"
+      ],
+      "mustFind": [
+        "mem_pub26"
+      ]
+    },
+    {
+      "query": "石桥重试怎么处理",
+      "cite": [
+        "mem_pub27"
+      ],
+      "mustFind": [
+        "mem_pub27"
+      ]
+    },
+    {
+      "query": "关于石桥重试",
+      "cite": [
+        "mem_pub27"
+      ],
+      "mustFind": [
+        "mem_pub27"
+      ]
+    },
+    {
+      "query": "稻穗统计怎么处理",
+      "cite": [
+        "mem_pub28"
+      ],
+      "mustFind": [
+        "mem_pub28"
+      ]
+    },
+    {
+      "query": "关于稻穗统计",
+      "cite": [
+        "mem_pub28"
+      ],
+      "mustFind": [
+        "mem_pub28"
+      ]
+    },
+    {
+      "query": "银线追踪怎么处理",
+      "cite": [
+        "mem_pub29"
+      ],
+      "mustFind": [
+        "mem_pub29"
+      ]
+    },
+    {
+      "query": "关于银线追踪",
+      "cite": [
+        "mem_pub29"
+      ],
+      "mustFind": [
+        "mem_pub29"
+      ]
+    },
+    {
+      "query": "木棉分组怎么处理",
+      "cite": [
+        "mem_pub30"
+      ],
+      "mustFind": [
+        "mem_pub30"
+      ]
+    },
+    {
+      "query": "关于木棉分组",
+      "cite": [
+        "mem_pub30"
+      ],
+      "mustFind": [
+        "mem_pub30"
+      ]
+    },
+    {
+      "query": "潮汐索引怎么处理",
+      "cite": [
+        "mem_pub31"
+      ],
+      "mustFind": [
+        "mem_pub31"
+      ]
+    },
+    {
+      "query": "关于潮汐索引",
+      "cite": [
+        "mem_pub31"
+      ],
+      "mustFind": [
+        "mem_pub31"
+      ]
+    },
+    {
+      "query": "晨雾订阅怎么处理",
+      "cite": [
+        "mem_pub32"
+      ],
+      "mustFind": [
+        "mem_pub32"
+      ]
+    },
+    {
+      "query": "关于晨雾订阅",
+      "cite": [
+        "mem_pub32"
+      ],
+      "mustFind": [
+        "mem_pub32"
+      ]
+    }
+  ]
+}

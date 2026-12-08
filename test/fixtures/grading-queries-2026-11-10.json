@@ -1,0 +1,194 @@
+{
+  "format": "dsh-memory-grading-eval",
+  "version": 1,
+  "fixture": "memories-2026-11-10-1430.json",
+  "description": "合成查询集：与合成记忆库配套，不含真实项目数据。",
+  "queries": [
+    {
+      "query": "最新交接",
+      "cite": [
+        "mem_pub01"
+      ],
+      "mustFind": [
+        "mem_pub01"
+      ]
+    },
+    {
+      "query": "微信桥",
+      "cite": [
+        "mem_pub04"
+      ],
+      "mustFind": [
+        "mem_pub04"
+      ]
+    },
+    {
+      "query": "部署",
+      "cite": [
+        "mem_pub05"
+      ],
+      "mustFind": [
+        "mem_pub05"
+      ]
+    },
+    {
+      "query": "项目现状",
+      "mustFind": [
+        "mem_pub06"
+      ],
+      "cautious": [
+        "mem_pub06"
+      ],
+      "notCite": [
+        "mem_pub06"
+      ]
+    },
+    {
+      "query": "压缩快照",
+      "mustFind": [
+        "mem_pub07"
+      ],
+      "cautious": [
+        "mem_pub07"
+      ],
+      "notCite": [
+        "mem_pub07"
+      ]
+    },
+    {
+      "query": "青柠协议的约定",
+      "cite": [
+        "mem_pub08"
+      ],
+      "mustFind": [
+        "mem_pub08"
+      ]
+    },
+    {
+      "query": "蓝鲸备份的约定",
+      "cite": [
+        "mem_pub09"
+      ],
+      "mustFind": [
+        "mem_pub09"
+      ]
+    },
+    {
+      "query": "纸飞机导出的约定",
+      "cite": [
+        "mem_pub10"
+      ],
+      "mustFind": [
+        "mem_pub10"
+      ]
+    },
+    {
+      "query": "琥珀索引的约定",
+      "cite": [
+        "mem_pub11"
+      ],
+      "mustFind": [
+        "mem_pub11"
+      ]
+    },
+    {
+      "query": "星尘同步的约定",
+      "cite": [
+        "mem_pub12"
+      ],
+      "mustFind": [
+        "mem_pub12"
+      ]
+    },
+    {
+      "query": "白鹭归档的约定",
+      "cite": [
+        "mem_pub13"
+      ],
+      "mustFind": [
+        "mem_pub13"
+      ]
+    },
+    {
+      "query": "松果提醒的约定",
+      "cite": [
+        "mem_pub14"
+      ],
+      "mustFind": [
+        "mem_pub14"
+      ]
+    },
+    {
+      "query": "铜锣巡检的约定",
+      "cite": [
+        "mem_pub15"
+      ],
+      "mustFind": [
+        "mem_pub15"
+      ]
+    },
+    {
+      "query": "雾灯告警的约定",
+      "cite": [
+        "mem_pub16"
+      ],
+      "mustFind": [
+        "mem_pub16"
+      ]
+    },
+    {
+      "query": "竹简笔记的约定",
+      "cite": [
+        "mem_pub17"
+      ],
+      "mustFind": [
+        "mem_pub17"
+      ]
+    },
+    {
+      "query": "贝壳预算的约定",
+      "cite": [
+        "mem_pub18"
+      ],
+      "mustFind": [
+        "mem_pub18"
+      ]
+    },
+    {
+      "query": "风筝路由的约定",
+      "cite": [
+        "mem_pub19"
+      ],
+      "mustFind": [
+        "mem_pub19"
+      ]
+    },
+    {
+      "query": "萤火日志的约定",
+      "cite": [
+        "mem_pub20"
+      ],
+      "mustFind": [
+        "mem_pub20"
+      ]
+    },
+    {
+      "query": "海盐缓存的约定",
+      "cite": [
+        "mem_pub21"
+      ],
+      "mustFind": [
+        "mem_pub21"
+      ]
+    },
+    {
+      "query": "山雀队列的约定",
+      "cite": [
+        "mem_pub22"
+      ],
+      "mustFind": [
+        "mem_pub22"
+      ]
+    }
+  ]
+}

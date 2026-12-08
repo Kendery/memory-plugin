@@ -1,0 +1,22 @@
+{
+  "format": "dsh-memory-assets",
+  "version": 1,
+  "generatedAt": "2026-12-08T01:39:06.164Z",
+  "roots": [
+    "docs/",
+    "bundles/"
+  ],
+  "total": 2,
+  "files": [
+    {
+      "path": "bundles/cordis.patch.yml",
+      "bytes": 581,
+      "sha256": "94ac53a22d42ae29f15180c372ceaac48cedafacd3a970533c71291e31645e1b"
+    },
+    {
+      "path": "docs/persona-cards.json",
+      "bytes": 14676,
+      "sha256": "7748ffe08867bc2bbd39857aaa6953cd93d7c95a3eb851d3e9880ae726c3bbe7"
+    }
+  ]
+}

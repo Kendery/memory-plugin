@@ -1,0 +1,14 @@
+* text=auto
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.tgz binary
+
+# 内置资产清单按 LF 计算 sha256：固定检出为 LF，避免 Windows 上 CRLF 导致校验失败
+docs/persona-cards.json text eol=lf
+bundles/** text eol=lf
+py/** text eol=lf

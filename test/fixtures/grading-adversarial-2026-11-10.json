@@ -1,0 +1,68 @@
+{
+  "format": "dsh-memory-grading-eval",
+  "version": 1,
+  "fixture": "memories-2026-11-10-1430.json",
+  "description": "合成对抗查询集：无关问题不应命中可引用。",
+  "queries": [
+    {
+      "query": "今天天气怎么样",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "推荐一只股票",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "红烧肉怎么做",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "帮我写一首关于春天的诗",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "明天上海会下雨吗",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "怎么练出腹肌",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "火星上的天气",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "量子计算入门",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "周末去哪里旅游",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    },
+    {
+      "query": "怎么提高英语口语",
+      "mustFind": [],
+      "cite": [],
+      "expectEmpty": true
+    }
+  ]
+}

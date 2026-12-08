@@ -1,0 +1,14 @@
+{
+  "format": "dsh-memory-grading-eval",
+  "version": 1,
+  "fixture": "goldset-memories.json",
+  "description": "P2-9 负样本：无关问题不该把任何记忆判成「可引用」。",
+  "queries": [
+    { "query": "今天天气怎么样", "mustFind": [], "cite": [], "expectEmpty": true },
+    { "query": "推荐一只股票", "mustFind": [], "cite": [], "expectEmpty": true },
+    { "query": "红烧肉怎么做", "mustFind": [], "cite": [], "expectEmpty": true },
+    { "query": "帮我写一首关于春天的诗", "mustFind": [], "cite": [], "expectEmpty": true },
+    { "query": "明天上海会下雨吗", "mustFind": [], "cite": [], "expectEmpty": true },
+    { "query": "怎么练出腹肌", "mustFind": [], "cite": [], "expectEmpty": true }
+  ]
+}

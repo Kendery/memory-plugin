@@ -1,0 +1,76 @@
+{
+  "name": "@sunr/dsh-memory",
+  "version": "0.48.2",
+  "description": "DeepSeek Harness 的本地优先记忆插件：跨会话记忆、SQLite/JSON 存储、记日/待办与归档",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "memory",
+    "cross-session",
+    "sqlite",
+    "local-first",
+    "anniversaries",
+    "todos"
+  ],
+  "license": "MIT",
+  "author": "sunr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kendery/memory-plugin.git"
+  },
+  "homepage": "https://github.com/Kendery/memory-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/Kendery/memory-plugin/issues"
+  },
+  "packageManager": "pnpm@11.28.5",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "bundles",
+    "docs",
+    "scripts/decrypt-backup.mjs",
+    "scripts/recover-broken.mjs",
+    "scripts/compact-handoffs.mjs",
+    "scripts/verify-docs.mjs",
+    "scripts/check-profile-json.mjs",
+    "README.md",
+    "CHANGELOG.md",
+    "DISCLAIMER.md",
+    "THIRD_PARTY_NOTICES.md",
+    "!docs/images",
+    "scripts/storage-sqlite.mjs"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0-rc.2"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19",
+    "lunar-javascript": "^1.7.8"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./bundles/cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

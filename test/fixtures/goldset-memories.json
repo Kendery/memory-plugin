@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "mem_gold01",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "部署脚本统一放 scripts 目录",
+      "text": "部署脚本统一放 scripts 目录，改完先跑 npm test 再打包。",
+      "tags": ["部署", "脚本"],
+      "source": "manual",
+      "createdAt": 1794000000000,
+      "updatedAt": 1794000000000
+    },
+    {
+      "id": "mem_gold02",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "用户只喝美式咖啡",
+      "text": "用户只喝美式咖啡，不加糖不加奶。",
+      "tags": ["饮食", "咖啡"],
+      "source": "chat",
+      "createdAt": 1794000100000,
+      "updatedAt": 1794000100000
+    },
+    {
+      "id": "mem_gold03",
+      "kind": "semantic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "项目数据放 S 盘",
+      "text": "项目数据默认放 S 盘，不碰 C 盘。",
+      "tags": ["存储", "S 盘"],
+      "source": "manual",
+      "createdAt": 1794000200000,
+      "updatedAt": 1794000200000
+    },
+    {
+      "id": "mem_gold04",
+      "kind": "episodic",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "上周五把备份脚本修好了",
+      "text": "上周五把备份脚本的路径 bug 修好了，重新跑了恢复演练。",
+      "tags": ["备份", "修复"],
+      "source": "chat",
+      "createdAt": 1794000300000,
+      "updatedAt": 1794000300000
+    },
+    {
+      "id": "mem_gold05",
+      "kind": "procedural",
+      "scope": "global",
+      "namespace": "owner",
+      "summary": "Windows 上用 pnpm 而不是 npm",
+      "text": "这个项目在 Windows 上用 pnpm，避免 npm 的符号链接问题。",
+      "tags": ["pnpm", "Windows"],
+      "source": "manual",
+      "createdAt": 1794000400000,
+      "updatedAt": 1794000400000
+    }
+  ]
+}

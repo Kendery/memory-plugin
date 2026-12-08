@@ -1,0 +1,49 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 打包产物（发布包不进仓库）
+dist/
+*.tgz
+
+# 本机临时文件 / 备份 / 日志
+_backup/
+_tmp*
+*.log
+
+# 环境变量与本机密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local.json
+
+# 运行期数据目录（绝不入库）
+data/
+storages/
+exports/
+backups/
+purge-manifests/
+*.pid
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+
+# 覆盖率
+coverage/
+.nyc_output/
+
+# UI 模拟运行产物（每次 test:sim 重写）
+docs/images/ui-sim/report-latest.json
+scripts/ui-sim/last-*.json
+
+# 0.40 旧版模拟截图，不随仓库发布
+docs/images/ui-sim/0.40-*.png

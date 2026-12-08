@@ -1,0 +1,14 @@
+# 包自带的 bundle 层：装进 profile 后由 package.json 的 dsh.bundle 自动应用。
+#
+# 存储位置由代码里的 defaultStorePath() 决定：
+#   <DSH_HOME>/storages/dsh-memory/memories.json
+#
+# Lite 版不含微信模块，也没有桥目录/Python 路径配置。
+# SDK profile 如需关闭记日，可在 profile 的 cordis.patch.yml 里覆盖 modules.jiri = false。
+- insert:
+    - id: dsh-memory
+      name: '@sunr/dsh-memory'
+      config:
+        # path: '<DSH_HOME>/storages/dsh-memory/memories.json'
+        promptRecentCount: 8
+        promptMaxChars: 2000

@@ -1,0 +1,7 @@
+{
+  "format": "dsh-memory-grading-baseline",
+  "version": 1,
+  "note": "连续两次低于基线 -2% 视为回归；基线来自 2026-11-23 首次跑通。",
+  "gold": { "coverage": 1, "citePrecision": 1, "staleCite": 0 },
+  "negative": { "negativePassRate": 1 }
+}
