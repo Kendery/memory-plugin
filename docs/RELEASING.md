@@ -1,4 +1,4 @@
-# 发布流程
+﻿# 发布流程
 
 1. 确认 `git status` 干净，`package.json` 版本已更新。
 2. 跑全量测试与文档校验：
@@ -23,12 +23,12 @@
 5. 打 tag 并推送（`<remote>` 换成 `origin` 或 `github`）：
 
    ```powershell
-   git tag v0.48.2
+   git tag v0.48.3
    git push <remote> HEAD:main
-   git push <remote> v0.48.2
+   git push <remote> v0.48.3
    ```
 
-6. 在 GitHub Release 里附上 `dist/sunr-dsh-memory-0.48.2.tgz`。
+6. 在 GitHub Release 里附上 `dist/sunr-dsh-memory-0.48.3.tgz`。
 
 ## 公开仓库的数据边界
 

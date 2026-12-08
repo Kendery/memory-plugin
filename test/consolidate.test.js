@@ -246,14 +246,15 @@ test('streamText：模型流挂住时按超时失败', async () => {
 })
 
 test('未开启且非强制：完全不调模型', async () => {
-  const { consolidator } = await setup()
+  const { settings, consolidator } = await setup()
+  settings.set({ consolidate: { enabled: false } })
   const result = await consolidator.runOnce()
   assert.equal(result.reason, 'disabled')
 })
 
 test('没有依赖或模型：返回明确原因', async () => {
   const { settings, consolidator } = await setup()
-  settings.set({ consolidate: { enabled: true } })
+  settings.set({ consolidate: { enabled: true, provider: '', model: '' } })
   assert.equal((await consolidator.runOnce()).reason, 'not-ready')
 
   consolidator.setDeps({ llm: fakeLlm(), sessions: fakeSessions(MESSAGES) })

@@ -1,6 +1,6 @@
 # 在 macOS 上安装 dsh-memory
 
-> 适用：`0.48.2`。核心功能（记忆 / 记日 / 每日记忆 / 归档 / 备份 / 管理页）在 macOS 上可用。
+> 适用：`0.48.3`。核心功能（记忆 / 记日 / 每日记忆 / 归档 / 备份 / 管理页）在 macOS 上可用。
 
 ## 0. 前置
 
@@ -36,18 +36,18 @@ node scripts/verify-docs.mjs
 
 ```bash
 pnpm pack --pack-destination dist
-ls dist/sunr-dsh-memory-0.48.2.tgz
+ls dist/sunr-dsh-memory-0.48.3.tgz
 ```
 
 安装二选一：
 
-1. 在 DSH 的插件入口选择 `dist/sunr-dsh-memory-0.48.0.tgz`；
+1. 在 DSH 的插件入口选择 `dist/sunr-dsh-memory-0.48.3.tgz`；
 2. 在 DSH profile 的 `package.json` 里加：
 
 ```json
 {
   "dependencies": {
-    "@sunr/dsh-memory": "file:/Users/<你>/code/dsh-memory/dist/sunr-dsh-memory-0.48.2.tgz"
+    "@sunr/dsh-memory": "file:/Users/<你>/code/dsh-memory/dist/sunr-dsh-memory-0.48.3.tgz"
   }
 }
 ```

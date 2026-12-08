@@ -14,13 +14,16 @@ async function setup() {
   return { dir, file, store: createSettingsStore(file) }
 }
 
-test('默认设置：注入开、巩固关、索引开', async () => {
+test('默认设置：注入开、巩固开（只产候选）、索引开', async () => {
   const { store } = await setup()
   const s = store.get()
   assert.equal(s.inject.enabled, true)
   assert.equal(s.inject.recentCount, DEFAULTS.promptRecentCount)
   assert.equal(s.inject.indexEnabled, true)
-  assert.equal(s.consolidate.enabled, false)
+  assert.equal(s.consolidate.enabled, true)
+  assert.equal(s.consolidate.provider, 'deepseek-account')
+  assert.equal(s.consolidate.model, 'deepseek-flash')
+  assert.equal(s.consolidate.autoWrite, false)
   assert.equal(s.consolidate.maxCandidates, 8)
   assert.equal(s.grading.enabled, true)
   assert.equal(s.grading.strictness, 'standard')
@@ -78,7 +81,7 @@ test('非法值回落默认，不抛错', async () => {
 test('normalizeSettings 对未知分组与缺字段都宽容', () => {
   const s = normalizeSettings({ inject: { enabled: false }, 乱写: 1 })
   assert.equal(s.inject.enabled, false)
-  assert.equal(s.consolidate.enabled, false)
+  assert.equal(s.consolidate.enabled, true)
   assert.equal(s.context.enabled, true)
   assert.equal(s.context.warnAt, 0.6)
   assert.equal(s.context.handoffAt, 0.7)

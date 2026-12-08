@@ -1,6 +1,6 @@
 {
   "name": "@sunr/dsh-memory",
-  "version": "0.48.2",
+  "version": "0.48.3",
   "description": "DeepSeek Harness 的本地优先记忆插件：跨会话记忆、SQLite/JSON 存储、记日/待办与归档",
   "keywords": [
     "deepseek-harness",

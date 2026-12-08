@@ -66,9 +66,9 @@ export function defaultSettings() {
       groups: defaultAliasGroups(),
     },
     consolidate: {
-      enabled: false,
-      provider: '',
-      model: '',
+      enabled: true,
+      provider: 'deepseek-account',
+      model: 'deepseek-flash',
       maxCandidates: 8,
       ttlDays: DEFAULTS.candidateTtlDays,
       autoWrite: false,
