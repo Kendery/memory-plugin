@@ -24,6 +24,7 @@ import { segmentSessionIds } from './contacts.js'
 import { isOwnerPrincipal, principalLabel, principalOf } from './principal.js'
 import { detectIntent, gradeHits } from './grade.js'
 import { searchItems } from './score.js'
+import { fuseHybrid } from './semantic.js'
 import { safeEvidence } from './secret.js'
 import { keepCandidate } from './review.js'
 import { findNearDuplicate } from './similar.js'
@@ -91,7 +92,7 @@ function renderHits(rows, { query, total, intent = 'neutral', gradingEnabled = t
   return text(`命中 ${rows.length} 条（库里共 ${total} 条${intentNote}${folded}）。${gradingNote}正文用 memory_read 核对：\n${lines.join('\n')}`)
 }
 
-export function buildTools({ defineTool: rawDefineTool, store, candidates, options, consolidator, context, defaultScope, grading, aliasGroups, contacts, audit, archive, trash = null, missLog = null, daily = null, weekly = null, pyramid = null, now = () => Date.now() }) {
+export function buildTools({ defineTool: rawDefineTool, store, candidates, options, consolidator, context, defaultScope, grading, aliasGroups, contacts, audit, archive, trash = null, missLog = null, daily = null, weekly = null, pyramid = null, semantic = null, logger = null, now = () => Date.now() }) {
   // 工具执行上下文优先用宿主传进来的 exec.agent.session.id，而不是全局
   // lastSessionId：多个会话交替执行时，写入的 origin/scope 才不会串。
   const execution = new AsyncLocalStorage()
@@ -677,9 +678,33 @@ export function buildTools({ defineTool: rawDefineTool, store, candidates, optio
       const config = gradingConfig()
       let groups
       try { groups = aliasGroups?.() ?? undefined } catch { groups = undefined }
-      const rows = searchItems(pool, query, {
+      let rows = searchItems(pool, query, {
         limit: fetchLimit, now: at, aliasGroups: groups,
       })
+      // 可选语义召回臂（默认关闭；失败只回退词法，不影响主流程）。
+      if (semantic?.enabled) {
+        try {
+          const semHits = await semantic.search(query, pool, {
+            limit: Math.max(fetchLimit, Number(options.semantic?.topK) || 30),
+          })
+          if (Array.isArray(semHits) && semHits.length) {
+            rows = fuseHybrid({
+              lexRows: rows,
+              semHits,
+              pool,
+              lexGate: options.semantic?.lexGate,
+              lexWeight: options.semantic?.lexWeight,
+              lexAnchor: options.semantic?.lexAnchor,
+              rrfK: options.semantic?.rrfK,
+              limit: fetchLimit,
+              now: at,
+              query,
+            })
+          }
+        } catch (error) {
+          try { logger?.warn?.(`[dsh-memory] 语义检索失败，已回退词法：${String(error?.message ?? error)}`) } catch { /* 忽略 */ }
+        }
+      }
       const grades = config.enabled
         ? gradeHits({
           rows,
@@ -697,6 +722,27 @@ export function buildTools({ defineTool: rawDefineTool, store, candidates, optio
         grade: grades ? grades[index] : null,
         originLabel: originLabel(row.item, context),
       }))
+      // 语义命中标记：语义独有命中只作「需谨慎」线索，不允许直接升为可引用。
+      gradedRows = gradedRows.map((row) => {
+        const sim = row.hybrid?.semantic
+        if (sim === null || sim === undefined || !row.grade) return row
+        let grade = row.grade.grade
+        let label = row.grade.label
+        if (Number(row.hybrid?.lexical) <= 0 && grade === 'cite') {
+          grade = 'cautious'
+          label = '需谨慎'
+        }
+        return {
+          ...row,
+          grade: {
+            ...row.grade,
+            grade,
+            label,
+            flags: [...new Set([...(row.grade.flags ?? []), 'semantic'])],
+            reason: `${row.grade.reason ? `${row.grade.reason}；` : ''}语义相似度 ${Number(sim).toFixed(3)}（语义命中需核对原文）`,
+          },
+        }
+      })
       let hiddenSuperseded = 0
       // 历史查询（「以前 / 当时」）保留旧交接；其余查询默认折叠，避免刷屏。
       if (!includeSuperseded && config.enabled && intent !== 'historical') {

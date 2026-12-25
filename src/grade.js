@@ -21,6 +21,7 @@
 
 import { isExpired, normalizeWorkspacePath } from './store/entry.js'
 import { tokenize } from './score.js'
+import { evidenceTimeOf } from './freshness.js'
 
 const DAY = 86_400_000
 
@@ -640,9 +641,18 @@ function storedPossibleSuperseded(item, byId, now) {
   const target = byId.get(targetId)
   if (!target || target.id === item.id) return null
   if (target.kind !== item.kind) return null
-  if (!item.factKey || target.factKey !== item.factKey) return null
   if (isExpired(target, now) || isSnapshot(target)) return null
   if (target.feedback?.kind === 'wrong' || target.feedback?.kind === 'stale') return null
+  // 同键软指针沿用 M-01 口径；跨事实键的指针（人工复核/审计写入）要求两条同为
+  // 非交接非快照知识、目标按「说出时间」确实更新、且摘要主题仍相关，防陈旧指针误伤。
+  const sameKey = Boolean(item.factKey) && target.factKey === item.factKey
+  if (!sameKey) {
+    if (isHandoff(item) || isHandoff(target) || isSnapshot(item) || isSnapshot(target)) return null
+    if (item.kind !== 'semantic' && item.kind !== 'procedural') return null
+    if (!(evidenceTimeOf(target) >= evidenceTimeOf(item))) return null
+    const similarity = summarySimilarity(item, target)
+    if (!(similarity.common >= 2 && similarity.score >= 0.35)) return null
+  }
   const itemTime = timeOf(item)
   const targetTime = timeOf(target)
   // 同一毫秒内的连续写入是正常的：指针本身就是「后写」的证据，不要求严格晚于。
@@ -807,8 +817,11 @@ export function gradeHits({
     if (supersededBy) reasons.push(`已被 #${supersededBy} 新交接取代`)
     if (duplicateOf) reasons.push(`与 #${duplicateOf} 正文重复`)
     if (possibleSuperseded) {
+      const sameKeyStored = possibleStored && item.factKey && possibleStored.factKey === item.factKey
       reasons.push(possibleStored
-        ? `与更新的 #${possibleSuperseded.id} 同键（${item.factKey}），可能已被取代`
+        ? (sameKeyStored
+          ? `与更新的 #${possibleSuperseded.id} 同键（${item.factKey}），可能已被取代`
+          : `与更新的 #${possibleSuperseded.id} 主题相近且已被标为可能取代，引用前核对`)
         : `与更新的 #${possibleSuperseded.id} 主题相近`)
     }
     if (conflict) reasons.push(`与 #${conflict.id} 可能冲突（${conflict.differences.join('/')}不同），引用前核对原文`)

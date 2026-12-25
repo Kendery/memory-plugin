@@ -1,6 +1,6 @@
 # dsh-memory 功能说明
 
-> 适用版本：`0.48.3`
+> 适用版本：`0.49.0-dev.2-lite`
 >
 > 一个插件里有 **31 个工具**、**8 个导航区（总览 + 7 个功能区）**。
 
@@ -9,6 +9,8 @@
 - 存储：默认 `memories.sqlite`（行级写 + 词元倒排）；可切回 JSON；首次启动自动迁移，原文件改名 `.migrated-*` 保留回滚。
 - 注入：每轮置顶 + 最近记忆，预算可配；索引段可选。
 - 检索：`memory_search` 返回可引用 / 需谨慎 / 仅联想分级，支持别名、时间筛选、会话/层级/来源筛选。
+- **事实新鲜度审计（只读）**：`tools/mem-freshness.mjs`（`--json`、`--min <重合阈值>`）。按 `evidence.at` 判断先后；IDF 加权摘要主题重合（剥离高频泛词）后输出：更新措辞候选（新条独有的统一/改为/不再/取消/停止/只保留/…）、关键事实差异候选（版本/日期/数字/否定口径，误报较多仅复核）、同键分组（`same-key-related` 细化/重复 与 `same-key-collision` 同键不同主题）。只列候选，需用反馈/裁决等人工操作确认。
+- **可选语义检索（默认关闭）**：开启后 `memory_search` 在词法检索外增加本地中文向量臂（默认 `Xenova/bge-small-zh-v1.5`，q8，512 维）。融合：门控 RRF（`lexGate=1.0`、`lexWeight=1.5`）+ 技术标识锚定（`lexAnchor=1.5`）；语义独有命中摘要覆盖封顶 0.5，最高「需谨慎」并带 `semantic` 标记/相似度理由；模型或运行时不可用时自动回退纯词法。运行时 `@huggingface/transformers` 不写入主包依赖；向量缓存为独立 sidecar SQLite（默认 `~/.dsh/cache/dsh-memory-semantic/`），不改 `memories.sqlite` 结构；按内容 hash 增量更新。开启：环境变量 `DSH_MEMORY_SEMANTIC=1`，或配置 `semantic.enabled: true` 并指定 `semantic.runtimeDir`（或可解析运行时的目录）；可选键 `model/dtype/cacheDir/endpoint/minSim/rrfK/topK/batchSize`。
 - 写入：显式写入、候选确认、高置信直写（默认关）、近似重复与同键冲突检测。
 - 巩固：默认开启，每 30 分钟从最近会话提炼候选；默认只进候选队列，不直写记忆。模型默认 `deepseek-account` / `deepseek-flash`，可在设置页改。
 - 治理：反馈（有用/不对/已过时）、合并、冲突裁决、体检、回收站（30 天可恢复）。
@@ -43,7 +45,7 @@
 
 ```powershell
 pnpm install
-pnpm test            # 696 项 JS 单元测试
+pnpm test            # 717 项 JS 单元测试
 pnpm pack --pack-destination dist
 ```
 

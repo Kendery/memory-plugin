@@ -34,6 +34,7 @@ import { moodTextFor, personaFor, personaPartsFor } from './inject.js'
 import { ensureMonthlySnapshot } from './export.js'
 import { visibleEntries } from './store/entry.js'
 import { buildTools } from './tools.js'
+import { createSemanticIndex } from './semantic.js'
 import { renderPrompt } from './render.js'
 import { resolveConfig } from './config.js'
 import { CONTACT_ALLOWED_TOOLS, isContactSession } from './contact.js'
@@ -135,6 +136,8 @@ export function apply(ctx, config = {}) {
       input?.scope === 'session' && input.sessionId ? principalFor(input.sessionId) : ''
     ),
   })
+  // 可选语义检索通道：默认关闭；开启后才在后台预热本地向量，失败自动回退词法。
+  const semantic = createSemanticIndex({ config: options.semantic, logger: ctx.logger })
   // 候选过期时间优先跟随设置页的「候选过期（天）」，没有再退回插件配置。
   const candidates = createCandidateStore(join(dir, 'candidates.json'), {
     ttlDays: options.candidateTtlDays,
@@ -468,6 +471,8 @@ export function apply(ctx, config = {}) {
   const tools = buildTools({
     defineTool, store, candidates, options, consolidator,
     contacts, audit, trash, missLog, daily, pyramid, weekly,
+    semantic,
+    logger: ctx.logger,
     context: currentContext,
     defaultScope: () => settings.get().defaultScope,
     grading: () => settings.get().grading,
@@ -475,6 +480,15 @@ export function apply(ctx, config = {}) {
     archive: () => settings.get().archive,
   })
   for (const tool of Object.values(tools)) ctx.tools.register(tool)
+  if (semantic.enabled) {
+    try {
+      const timer = setTimeout(() => { semantic.warm(store.list()).catch(() => {}) }, 1500)
+      timer.unref?.()
+      ctx.effect?.(() => () => { try { clearTimeout(timer) } catch { /* 忽略 */ } })
+    } catch (error) {
+      try { ctx.logger?.warn?.(`[dsh-memory] 语义索引预热调度失败：${String(error?.message ?? error)}`) } catch { /* 忽略 */ }
+    }
+  }
 
   // 记日模块：工具 + 页面路由 + 每日提醒。失败只丢记日，不影响记忆本体。
   let jiri = null

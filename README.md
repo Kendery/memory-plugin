@@ -8,6 +8,8 @@
 
 - **跨会话记忆**：每轮自动注入置顶 + 最近记忆，历史内容用 `memory_search` 按需检索；支持 SQLite 词元倒排与 JSON 回退。
 - **记忆治理**：候选确认、巩固（默认开启，只产候选）、近似重复/冲突检测、体检、反馈、回收站、备份/恢复、Markdown/JSON 导出。
+- **事实新鲜度审计（只读）**：`node tools/mem-freshness.mjs` 按用户说出时间（`evidence.at`）与 IDF 加权主题重合，列出更新措辞、关键事实差异、同键分组候选；只供人工复核，不自动修改记忆。
+- **可选语义检索（默认关闭）**：配置 `semantic.enabled` 后 `memory_search` 增加本地中文向量召回臂（默认 `Xenova/bge-small-zh-v1.5`），门控 RRF + 技术标识锚定，词法强项（型号/函数名/版本串）不被稀释；语义独有命中最高「需谨慎」，运行时缺失或失败自动回退纯词法。开启需自备 `@huggingface/transformers` 运行时并配置 `semantic.runtimeDir`（不随主包安装）。
 - **记日/待办**：农历、重复规则、提前提醒、每日简报，数据在本机 `jiri/`。
 - **时间层**：每日记忆、年轮、漏召回、回收站。
 - **归档**：项目只读快照、恢复与保留策略。
@@ -22,7 +24,7 @@
 git clone https://github.com/Kendery/memory-plugin.git
 cd memory-plugin
 pnpm install
-pnpm test            # 696 项 JS 单元测试
+pnpm test            # 717 项 JS 单元测试
 pnpm pack --pack-destination dist
 ```
 

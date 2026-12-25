@@ -8,6 +8,7 @@ import { join } from 'node:path'
 
 import { defaultStorePath } from './store/index.js'
 import { normalizeContactPrefixes } from './contact.js'
+import { SEMANTIC_DEFAULTS } from './semantic.js'
 
 export const DEFAULTS = {
   adapter: 'auto',
@@ -92,6 +93,30 @@ export function resolveConfig(config = {}) {
       : '',
   }
 
+  // 可选语义通道：默认关闭；只有 config.semantic.enabled=true 或环境变量
+  // DSH_MEMORY_SEMANTIC=1 才启用。运行时依赖不在主包 dependencies 里，按需加载。
+  const rawSemantic = config.semantic && typeof config.semantic === 'object' ? config.semantic : {}
+  const semanticNumber = (value, fallback, min) => {
+    const number = Number(value)
+    return value !== undefined && value !== null && Number.isFinite(number) && number >= min ? number : fallback
+  }
+  const semanticText = (value, fallback) => (typeof value === 'string' && value.trim() ? value.trim() : fallback)
+  const semantic = {
+    enabled: rawSemantic.enabled === true || process.env.DSH_MEMORY_SEMANTIC === '1',
+    model: semanticText(rawSemantic.model, SEMANTIC_DEFAULTS.model),
+    dtype: semanticText(rawSemantic.dtype, SEMANTIC_DEFAULTS.dtype),
+    cacheDir: rawSemantic.cacheDir ? expandHome(String(rawSemantic.cacheDir).trim()) : join(dshHome, 'cache', 'dsh-memory-semantic'),
+    runtimeDir: rawSemantic.runtimeDir ? expandHome(String(rawSemantic.runtimeDir).trim()) : '',
+    endpoint: semanticText(rawSemantic.endpoint, process.env.HF_ENDPOINT || ''),
+    lexGate: semanticNumber(rawSemantic.lexGate, SEMANTIC_DEFAULTS.lexGate, 0),
+    lexWeight: semanticNumber(rawSemantic.lexWeight, SEMANTIC_DEFAULTS.lexWeight, 0),
+    lexAnchor: semanticNumber(rawSemantic.lexAnchor, SEMANTIC_DEFAULTS.lexAnchor, 0),
+    minSim: semanticNumber(rawSemantic.minSim, SEMANTIC_DEFAULTS.minSim, -1),
+    rrfK: Math.floor(semanticNumber(rawSemantic.rrfK, SEMANTIC_DEFAULTS.rrfK, 1)),
+    topK: Math.floor(semanticNumber(rawSemantic.topK, SEMANTIC_DEFAULTS.topK, 1)),
+    batchSize: Math.floor(semanticNumber(rawSemantic.batchSize, SEMANTIC_DEFAULTS.batchSize, 1)),
+  }
+
   return {
     adapter,
     storageLayout,
@@ -100,6 +125,7 @@ export function resolveConfig(config = {}) {
     modules,
     wechat,
     jiri,
+    semantic,
     promptRecentCount: integer('promptRecentCount', DEFAULTS.promptRecentCount, 0),
     promptMaxChars: integer('promptMaxChars', DEFAULTS.promptMaxChars, 200),
     lineMaxChars: integer('lineMaxChars', DEFAULTS.lineMaxChars, 40),
