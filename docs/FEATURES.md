@@ -1,6 +1,6 @@
 # dsh-memory 功能说明
 
-> 适用版本：`0.49.0-dev.2-lite`
+> 适用版本：`0.49.0-dev.3-lite`（2026-12-30 首屏加载占位、渐进加载与退避重试）
 >
 > 一个插件里有 **31 个工具**、**8 个导航区（总览 + 7 个功能区）**。
 
@@ -45,7 +45,7 @@
 
 ```powershell
 pnpm install
-pnpm test            # 717 项 JS 单元测试
+pnpm test            # 727 项 JS 单元测试
 pnpm pack --pack-destination dist
 ```
 

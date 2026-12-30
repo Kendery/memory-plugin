@@ -23,12 +23,12 @@
 5. 打 tag 并推送（`<remote>` 换成 `origin` 或 `github`）：
 
    ```powershell
-git tag v0.49.0-dev.2-lite
+git tag v0.49.0-dev.3-lite
 git push <remote> HEAD:main
-git push <remote> v0.49.0-dev.2-lite
+git push <remote> v0.49.0-dev.3-lite
    ```
 
-6. 在 GitHub Release 里附上 `dist/sunr-dsh-memory-0.49.0-dev.2-lite.tgz`。
+6. 在 GitHub Release 里附上 `dist/sunr-dsh-memory-0.49.0-dev.3-lite.tgz`。
 
 ## 公开仓库的数据边界
 

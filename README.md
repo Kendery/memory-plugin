@@ -24,7 +24,7 @@
 git clone https://github.com/Kendery/memory-plugin.git
 cd memory-plugin
 pnpm install
-pnpm test            # 717 项 JS 单元测试
+pnpm test            # 727 项 JS 单元测试
 pnpm pack --pack-destination dist
 ```
 

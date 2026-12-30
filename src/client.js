@@ -151,6 +151,82 @@ window.__ModuleLoader__.load({
       return data
     }
 
+    const INITIAL_LOAD_RETRY_DELAYS = [300, 800, 1500]
+
+    /**
+     * 首屏渐进加载：primary 先发、各自成功就立即 apply，不等兄弟请求；
+     * primary 全部落定后再在后台发 secondary，每个请求独立降级。
+     * 返回 primaryDone（主数据落定）与 finished（全部落定），调用方可以只等主数据。
+     */
+    function startProgressiveLoad(primary, secondary) {
+      const primaryFailed = []
+      const secondaryFailed = []
+      function track(task, failed) {
+        let promise
+        try {
+          promise = Promise.resolve(task.run())
+        } catch (error) {
+          promise = Promise.reject(error)
+        }
+        return promise.then(function (value) {
+          if (task.apply) return task.apply(value)
+          return undefined
+        }).catch(function (error) {
+          failed.push({ name: task.name, message: String((error && error.message) || error) })
+        })
+      }
+      const primaryDone = Promise.all((primary || []).map(function (task) {
+        return track(task, primaryFailed)
+      })).then(function () {
+        return { ok: primaryFailed.length === 0, failed: primaryFailed.slice() }
+      })
+      const finished = primaryDone.then(function () {
+        return Promise.all((secondary || []).map(function (task) {
+          return track(task, secondaryFailed)
+        }))
+      }).then(function () {
+        return {
+          primary: { ok: primaryFailed.length === 0, failed: primaryFailed.slice() },
+          secondary: { ok: secondaryFailed.length === 0, failed: secondaryFailed.slice() },
+        }
+      })
+      return { primaryDone: primaryDone, finished: finished }
+    }
+
+    /**
+     * 首轮加载失败后的短间隔退避：300 → 800 → 1500ms，成功即停；
+     * 之后由自动刷新 tick 兜底重试（primaryReadyRef 尚未就绪时会重载）。
+     */
+    function scheduleInitialLoad(loadFn, delays, timers) {
+      const wait = (timers && timers.setTimeout) || setTimeout
+      const cancel = (timers && timers.clearTimeout) || clearTimeout
+      const steps = Array.isArray(delays) ? delays : INITIAL_LOAD_RETRY_DELAYS
+      let stopped = false
+      let attempt = 0
+      let timer = null
+      function scheduleNext() {
+        if (stopped || attempt >= steps.length) return
+        const delay = steps[attempt]
+        attempt += 1
+        timer = wait(run, delay)
+      }
+      function run() {
+        if (stopped) return
+        Promise.resolve().then(loadFn).then(function (ok) {
+          if (stopped || ok) return
+          scheduleNext()
+        }, function () {
+          scheduleNext()
+        })
+      }
+      run()
+      return function stop() {
+        stopped = true
+        if (timer) cancel(timer)
+        timer = null
+      }
+    }
+
     function when(ts) {
       if (!ts) return '—'
       const diff = Date.now() - ts
@@ -1162,7 +1238,7 @@ window.__ModuleLoader__.load({
       ]
       const counts = props.layerCounts || { all: 0, core: 0, active: 0, archive: 0 }
       const withCount = function (label, key) {
-        return label + ' · ' + (counts[key] || 0)
+        return label + ' · ' + (props.loading ? '—' : (counts[key] || 0))
       }
       const layerOptions = [
         ['all', withCount('全部层级', 'all')],
@@ -1305,10 +1381,12 @@ window.__ModuleLoader__.load({
           h('span', { key: 'sp', style: { flex: 1 } }),
           h('span', { key: 'c' }, props.searching
             ? '搜索中…'
-            : '显示 ' + (props.items.length ? safePage * pageSize + 1 : 0) + (props.items.length ? '–' + (safePage * pageSize + pageItems.length) : '') +
-              ' 条' + (typeof props.total === 'number' ? ' / 共 ' + props.total + ' 条' : '') +
-              (pageCount > 1 ? ' · 第 ' + (safePage + 1) + '/' + pageCount + ' 页' : '') +
-              (props.query && props.gradingEnabled === false ? ' · 检索分级已关闭' : '')),
+            : props.loading
+              ? '加载中…'
+              : '显示 ' + (props.items.length ? safePage * pageSize + 1 : 0) + (props.items.length ? '–' + (safePage * pageSize + pageItems.length) : '') +
+                ' 条' + (typeof props.total === 'number' ? ' / 共 ' + props.total + ' 条' : '') +
+                (pageCount > 1 ? ' · 第 ' + (safePage + 1) + '/' + pageCount + ' 页' : '') +
+                (props.query && props.gradingEnabled === false ? ' · 检索分级已关闭' : '')),
         ]),
         h('div', { key: 'lifecycle', className: 'mem-panel' }, [
           h('div', { key: 'h', style: styles.rowHead }, [
@@ -1387,7 +1465,10 @@ window.__ModuleLoader__.load({
         props.searching
           ? null
           : props.items.length === 0
-            ? h('div', { key: 'empty', style: styles.empty }, hasFilter ? '没有匹配的记忆。' : '还没有记忆。对助手说「记住…」就会出现在这里。')
+            ? h('div', { key: 'empty', style: styles.empty },
+              props.loading
+                ? '加载中…'
+                : (hasFilter ? '没有匹配的记忆。' : '还没有记忆。对助手说「记住…」就会出现在这里。'))
             : pageItems.map(function (item) {
               return h(MemoryRow, {
                 key: item.id, item: item, items: props.items,
@@ -1503,7 +1584,8 @@ window.__ModuleLoader__.load({
         return h('div', null, [
           digestCard,
           h('div', { key: 'empty', className: 'mem-list-card', style: { padding: 8 } },
-            h('div', { className: 'mem-empty' }, '没有待审候选。模型提议和空闲提炼会先落到这里；确认后才会变成正式记忆。')),
+            h('div', { className: 'mem-empty' },
+              props.loading ? '加载中…' : '没有待审候选。模型提议和空闲提炼会先落到这里；确认后才会变成正式记忆。')),
         ])
       }
       const now = Date.now()
@@ -10082,6 +10164,15 @@ window.__ModuleLoader__.load({
       const wechatState = props.wechatState || null
       const now = Date.now()
       const memoryCount = Number(counts.all ?? props.total ?? items.length) || 0
+      const loading = props.loading || {}
+      const memoryLoading = loading.list === true
+      const candidatesLoading = loading.candidates === true
+      const contactsLoading = loading.contacts === true
+      const jiriLoading = loading.jiri === true
+      const dailyLoading = loading.daily === true
+      const doctorLoading = loading.doctor === true
+      const systemLoading = loading.system === true
+      const attentionLoading = memoryLoading || candidatesLoading || contactsLoading || doctorLoading || systemLoading
       const expiring = candidates.filter(function (item) {
         const at = Number(item && item.expiresAt) || 0
         return at && at <= now + 3 * DAY_MS
@@ -10134,10 +10225,10 @@ window.__ModuleLoader__.load({
       }
       const health = props.health
       const quick = [
-        { key: 'memories', icon: 'memory', title: '记忆库', sub: memoryCount + ' 条 · 搜索与治理' },
-        { key: 'candidates', icon: 'candidates', title: '待审候选', sub: candidates.length + ' 条 · 确认后入库' },
-        { key: 'jiri', icon: 'jiri', title: '记日', sub: (props.jiriUpcoming || []).length + ' 条近期待办' },
-        { key: 'daily', icon: 'clock', title: '每日记忆', sub: (props.dailyCount || 0) + ' 条 · 按天回看' },
+        { key: 'memories', icon: 'memory', title: '记忆库', sub: memoryLoading ? '加载中…' : memoryCount + ' 条 · 搜索与治理' },
+        { key: 'candidates', icon: 'candidates', title: '待审候选', sub: candidatesLoading ? '加载中…' : candidates.length + ' 条 · 确认后入库' },
+        { key: 'jiri', icon: 'jiri', title: '记日', sub: jiriLoading ? '加载中…' : (props.jiriUpcoming || []).length + ' 条近期待办' },
+        { key: 'daily', icon: 'clock', title: '每日记忆', sub: dailyLoading ? '加载中…' : (props.dailyCount || 0) + ' 条 · 按天回看' },
         { key: 'archive', icon: 'archive', title: '项目归档', sub: '只读快照与恢复' },
         { key: 'settings', icon: 'settings', title: '设置与体检', sub: '注入、备份、系统状态' },
       ]
@@ -10147,7 +10238,9 @@ window.__ModuleLoader__.load({
       const systemRows = [
         {
           label: '存储',
-          value: storage ? storageLayoutLabel(storage.layout) + ' · ' + memoryCount + ' 条' : '读取中…',
+          value: storage
+            ? storageLayoutLabel(storage.layout) + ' · ' + (memoryLoading ? '—' : memoryCount + ' 条')
+            : '读取中…',
           dot: broken && broken.count ? 'is-danger' : '',
         },
         {
@@ -10158,7 +10251,9 @@ window.__ModuleLoader__.load({
         },
         {
           label: '最近备份',
-          value: lastBackup ? fmtDay(lastBackup.createdAt) + ' · ' + ((lastBackup.counts && lastBackup.counts.files) || 0) + ' 个文件' : '还没有备份',
+          value: (systemLoading && !props.systemInfo)
+            ? '读取中…'
+            : lastBackup ? fmtDay(lastBackup.createdAt) + ' · ' + ((lastBackup.counts && lastBackup.counts.files) || 0) + ' 个文件' : '还没有备份',
           dot: lastBackupAge > 48 * 3_600_000 ? 'is-warn' : '',
         },
         {
@@ -10198,19 +10293,22 @@ window.__ModuleLoader__.load({
           ]),
           h('div', { key: 'stats', className: 'mem-hero-stats' }, [
             h('div', { key: 'mem', className: 'mem-stat' }, [
-              h('div', { key: 'v', className: 'mem-stat-value' }, String(memoryCount)),
+              h('div', { key: 'v', className: 'mem-stat-value' }, memoryLoading ? '—' : String(memoryCount)),
               h('div', { key: 'l', className: 'mem-stat-label' }, '条记忆'),
-              h('div', { key: 'd', className: 'mem-stat-delta' }, (counts.active || 0) + ' 条活跃 · ' + (counts.core || 0) + ' 条核心'),
+              h('div', { key: 'd', className: 'mem-stat-delta' },
+                memoryLoading ? '读取中…' : (counts.active || 0) + ' 条活跃 · ' + (counts.core || 0) + ' 条核心'),
             ]),
             h('div', { key: 'cand', className: 'mem-stat' }, [
-              h('div', { key: 'v', className: 'mem-stat-value' }, String(candidates.length)),
+              h('div', { key: 'v', className: 'mem-stat-value' }, candidatesLoading ? '—' : String(candidates.length)),
               h('div', { key: 'l', className: 'mem-stat-label' }, '条待审候选'),
-              h('div', { key: 'd', className: 'mem-stat-delta' }, expiring.length ? expiring.length + ' 条 3 天内过期' : '暂无过期压力'),
+              h('div', { key: 'd', className: 'mem-stat-delta' },
+                candidatesLoading ? '读取中…' : expiring.length ? expiring.length + ' 条 3 天内过期' : '暂无过期压力'),
             ]),
             h('div', { key: 'jiri', className: 'mem-stat' }, [
-              h('div', { key: 'v', className: 'mem-stat-value' }, String((props.jiriUpcoming || []).length)),
+              h('div', { key: 'v', className: 'mem-stat-value' }, jiriLoading ? '—' : String((props.jiriUpcoming || []).length)),
               h('div', { key: 'l', className: 'mem-stat-label' }, '条近期记日'),
-              h('div', { key: 'd', className: 'mem-stat-delta' }, (props.moodState && props.moodState.tone) || '待办与纪念日'),
+              h('div', { key: 'd', className: 'mem-stat-delta' },
+                jiriLoading ? '读取中…' : (props.moodState && props.moodState.tone) || '待办与纪念日'),
             ]),
           ]),
         ]),
@@ -10218,7 +10316,7 @@ window.__ModuleLoader__.load({
           h('section', { key: 'attention', className: 'mem-list-card' }, [
             h('div', { key: 'h', className: 'mem-list-head' }, [
               h('div', { key: 't', className: 'mem-list-title' }, '需要处理'),
-              h('span', { key: 'n', className: 'mem-badge' }, String(attention.length)),
+              h('span', { key: 'n', className: 'mem-badge' }, attentionLoading ? '—' : String(attention.length)),
               h('span', { key: 'sp', className: 'mem-spacer' }),
               h('button', { key: 'r', className: 'mem-link', onClick: props.onRefresh }, '刷新'),
             ]),
@@ -10239,7 +10337,9 @@ window.__ModuleLoader__.load({
                   h('span', { key: 'x', className: 'mem-attention-arrow' }, h(UiIcon, { name: 'chevron', size: 14 })),
                 ])
               })
-              : h('div', { key: 'ok', className: 'mem-empty' }, '目前没有需要处理的事项。候选、备份和存储都正常。')),
+              : attentionLoading
+                ? h('div', { key: 'ok', className: 'mem-empty' }, '加载中…')
+                : h('div', { key: 'ok', className: 'mem-empty' }, '目前没有需要处理的事项。候选、备份和存储都正常。')),
           ]),
           h('section', { key: 'recent', className: 'mem-list-card' }, [
             h('div', { key: 'h', className: 'mem-list-head' }, [
@@ -10260,7 +10360,8 @@ window.__ModuleLoader__.load({
                   h('span', { key: 't', className: 'mem-recent-time' }, when(item.updatedAt)),
                 ])
               })
-              : h('div', { key: 'e', className: 'mem-empty' }, '还没有记忆。对助手说「记住…」，或点上面的「写一条记忆」。')),
+              : h('div', { key: 'e', className: 'mem-empty' },
+                memoryLoading ? '加载中…' : '还没有记忆。对助手说「记住…」，或点上面的「写一条记忆」。')),
           ]),
         ]),
         h('section', { key: 'quick', className: 'mem-list-card', style: { padding: '13px 16px 16px' } }, [
@@ -10393,6 +10494,16 @@ window.__ModuleLoader__.load({
       const [refreshedAt, setRefreshedAt] = useState(0)
       const [autoAt, setAutoAt] = useState(0)
       const [flashId, setFlashId] = useState('')
+      // 首屏/分区加载态：数据首次成功返回前显示占位符，不把空数组或默认 0 当成真实计数。
+      const [listLoaded, setListLoaded] = useState(false)
+      const [candidatesLoaded, setCandidatesLoaded] = useState(false)
+      const [contactsLoaded, setContactsLoaded] = useState(false)
+      const [dailyLoaded, setDailyLoaded] = useState(false)
+      const [doctorLoaded, setDoctorLoaded] = useState(false)
+      const [systemLoaded, setSystemLoaded] = useState(false)
+      const [jiriLoaded, setJiriLoaded] = useState(false)
+      const primaryReadyRef = useRef(false)
+      const loadSeqRef = useRef(0)
       const flashTimerRef = useRef(null)
       const autoTimerRef = useRef(null)
 
@@ -10421,35 +10532,157 @@ window.__ModuleLoader__.load({
       const load = useCallback(function () {
         const run = async function () {
           loadPendingRef.current += 1
+          const seq = ++loadSeqRef.current
+          const isCurrent = function () { return seq === loadSeqRef.current }
           setRefreshing(true)
           try {
             setError('')
-            const [list, cands, sett, doc, people, sess, sessionList, peopleList, proState, proItems, moodRes, dailyRes] = await Promise.all([
-              call('list', listParams()), call('candidates'), call('settings.get'), call('doctor'),
-              call('personas.list'), call('session.current'), call('sessions'), call('contacts.list'),
-              call('proactive.state'), call('proactive.candidates.list', { limit: 50 }),
-              call('mood.get', { principal: 'owner' }).catch(function () { return null }),
-              // 每日记忆已单独成页；这里只取条数给导航角标和顶部状态条。
-              call('daily.status').catch(function () { return null }),
+            let listOk = false
+            let candidatesOk = false
+            const handle = startProgressiveLoad([
+              {
+                name: 'list',
+                run: function () { return call('list', listParams()) },
+                apply: function (list) {
+                  if (!list || !Array.isArray(list.items)) throw new Error('记忆列表响应格式异常')
+                  setItems(list.items)
+                  setListTotal(Number(list.total) || list.items.length)
+                  setListHasMore(list.hasMore === true)
+                  setListCounts(list.counts || null)
+                  setListLoaded(true)
+                  if (typeof list.revision === 'string') revisionRef.current = list.revision
+                  listOk = true
+                },
+              },
+              {
+                name: 'candidates',
+                run: function () { return call('candidates') },
+                apply: function (cands) {
+                  if (!cands || !Array.isArray(cands.items)) throw new Error('待审候选响应格式异常')
+                  setCandidates(cands.items)
+                  setCandidatesLoaded(true)
+                  candidatesOk = true
+                },
+              },
+            ], [
+              {
+                name: 'settings.get',
+                run: function () { return call('settings.get') },
+                apply: function (sett) {
+                  if (!isCurrent()) return
+                  if (!sett || !sett.settings) throw new Error('设置响应格式异常')
+                  setSettings(sett.settings)
+                },
+              },
+              {
+                name: 'doctor',
+                run: function () { return call('doctor') },
+                apply: function (doc) {
+                  if (!isCurrent()) return
+                  if (!doc || !doc.doctor) throw new Error('体检响应格式异常')
+                  setDoctor(doc.doctor)
+                  setDoctorLoaded(true)
+                },
+              },
+              {
+                name: 'personas.list',
+                run: function () { return call('personas.list') },
+                apply: function (people) {
+                  if (!isCurrent()) return
+                  if (!people || !Array.isArray(people.items)) throw new Error('人格列表响应格式异常')
+                  setPersonas(people)
+                },
+              },
+              {
+                name: 'session.current',
+                run: function () { return call('session.current') },
+                apply: function (sess) {
+                  if (!isCurrent()) return
+                  if (!sess) throw new Error('会话响应格式异常')
+                  setSession(sess)
+                },
+              },
+              {
+                name: 'sessions',
+                run: function () { return call('sessions') },
+                apply: function (sessionList) {
+                  if (!isCurrent()) return
+                  if (!sessionList || !Array.isArray(sessionList.items)) throw new Error('会话列表响应格式异常')
+                  setSessions(sessionList.items)
+                },
+              },
+              {
+                name: 'contacts.list',
+                run: function () { return call('contacts.list') },
+                apply: function (peopleList) {
+                  if (!isCurrent()) return
+                  if (!peopleList || !Array.isArray(peopleList.items)) throw new Error('联系人列表响应格式异常')
+                  setContacts(peopleList.items)
+                  setContactsLoaded(true)
+                },
+              },
+              {
+                name: 'proactive.state',
+                run: function () { return call('proactive.state') },
+                apply: function (proState) {
+                  if (!isCurrent()) return
+                  if (!proState) throw new Error('主动状态响应格式异常')
+                  setProactiveState(proState)
+                },
+              },
+              {
+                name: 'proactive.candidates.list',
+                run: function () { return call('proactive.candidates.list', { limit: 50 }) },
+                apply: function (proItems) {
+                  if (!isCurrent()) return
+                  if (!proItems || !Array.isArray(proItems.items)) throw new Error('主动候选响应格式异常')
+                  setProactiveItems(proItems.items)
+                },
+              },
+              {
+                name: 'mood.get',
+                // 心情不是首屏必需：旧后台/未配置时静默降级。
+                run: function () { return call('mood.get', { principal: 'owner' }).catch(function () { return null }) },
+                apply: function (moodRes) {
+                  if (!isCurrent()) return
+                  setMoodState(moodRes || null)
+                },
+              },
+              {
+                name: 'daily.status',
+                // 每日记忆已单独成页；这里只取条数给导航角标和顶部状态条，失败保留「—」。
+                run: function () { return call('daily.status').catch(function () { return null }) },
+                apply: function (dailyRes) {
+                  if (!dailyRes) return
+                  if (!isCurrent()) return
+                  setDailyCount(Number(dailyRes && dailyRes.status && dailyRes.status.dailyCount) || 0)
+                  setDailyLoaded(true)
+                },
+              },
             ])
-            setItems(list.items)
-            setListTotal(Number(list.total) || list.items.length)
-            setListHasMore(list.hasMore === true)
-            setListCounts(list.counts || null)
-            setCandidates(cands.items)
-            setSettings(sett.settings)
-            setDoctor(doc.doctor)
-            setPersonas(people)
-            setSession(sess)
-            setSessions(sessionList.items)
-            setContacts(peopleList.items)
-            setProactiveState(proState || { available: false, proactive: null })
-            setProactiveItems((proItems && proItems.items) || [])
-            setMoodState(moodRes)
-            setDailyCount(Number(dailyRes && dailyRes.status && dailyRes.status.dailyCount) || 0)
-            if (list && typeof list.revision === 'string') revisionRef.current = list.revision
-            setRefreshedAt(Date.now())
-            return true
+            const primary = await handle.primaryDone
+            if (isCurrent()) {
+              if (listOk && candidatesOk) primaryReadyRef.current = true
+              if (primary.failed.length) {
+                setError(primary.failed.length === 1
+                  ? primary.failed[0].message
+                  : '部分数据加载失败：' + primary.failed.map(function (item) {
+                    return item.name + '（' + item.message + '）'
+                  }).join('；'))
+              }
+              if (primary.ok) setRefreshedAt(Date.now())
+            }
+            // secondary 已在后台并发补齐；失败只局部提示，不阻塞主数据返回。
+            handle.finished.then(function (settled) {
+              if (!isCurrent() || !settled.primary.ok) return
+              if (!settled.secondary.failed.length) return
+              setError(settled.secondary.failed.length === 1
+                ? settled.secondary.failed[0].message
+                : '部分数据加载失败：' + settled.secondary.failed.map(function (item) {
+                  return item.name + '（' + item.message + '）'
+                }).join('；'))
+            }, function () { /* 任务已逐个兜底，不会走到这里 */ })
+            return primary.ok
           } catch (err) {
             setError(String(err.message || err))
             return false
@@ -10468,6 +10701,12 @@ window.__ModuleLoader__.load({
       const checkRevision = useCallback(async function () {
         if (typeof document !== 'undefined' && document.hidden) return false
         try {
+          // 首屏主数据还没成功落地时，不要只记下版本号就走人；借 8 秒 tick 兜底重试。
+          if (!primaryReadyRef.current) {
+            const loaded = await load()
+            if (loaded) markAutoRefresh()
+            return loaded
+          }
           const res = await call('revision')
           const next = typeof res.revision === 'string' ? res.revision : ''
           if (!next) return false
@@ -10500,13 +10739,13 @@ window.__ModuleLoader__.load({
             })
             const data = await response.json()
             if (!data || data.ok === false) throw new Error((data && data.error && data.error.message) || '记日读取失败')
-            return Array.isArray(data.rows) ? data.rows : []
+            return { ok: true, rows: Array.isArray(data.rows) ? data.rows : [] }
           } catch (error) {
             errors.push(String(error.message || error))
-            return []
+            return { ok: false, rows: [] }
           }
         }
-        const [storage, assets, backups, wx, rows] = await Promise.all([
+        const [storage, assets, backups, wx, jiriRes] = await Promise.all([
           safe('storage.status'),
           safe('assets.status', { deep: false }),
           safe('backup.list', { limit: 1 }),
@@ -10521,9 +10760,14 @@ window.__ModuleLoader__.load({
           at: Date.now(),
         })
         if (wx) setWechatState(wx.available === false ? { enabled: false, available: false } : wx)
-        setJiriUpcoming((rows || []).filter(function (row) {
-          return row && row.doneNow !== true && Number(row.inDays) >= 0
-        }).slice(0, 5))
+        const jiri = jiriRes || { ok: false, rows: [] }
+        if (jiri.ok) {
+          setJiriUpcoming((jiri.rows || []).filter(function (row) {
+            return row && row.doneNow !== true && Number(row.inDays) >= 0
+          }).slice(0, 5))
+          setJiriLoaded(true)
+        }
+        setSystemLoaded(true)
         setSystemLoading(false)
       }, [])
 
@@ -10555,15 +10799,15 @@ window.__ModuleLoader__.load({
       useEffect(function () {
         if (!filtersMounted.current) { filtersMounted.current = true; return }
         setItems([])
+        setListLoaded(false)
         setListHasMore(false)
         load()
       }, [sessionFilter, layerFilter, shareFilter, timeFilter, load])
 
       useEffect(function () {
-        load()
-        // 插件存储初始化可能晚于页面首屏；补一次延迟加载，避免记忆页首屏显示 0 条且不自动恢复。
-        const timer = setTimeout(function () { load() }, 2500)
-        return function () { clearTimeout(timer) }
+        // 首轮加载失败按 300/800/1500ms 短间隔退避重试；已成功的数据留在页面上，
+        // 不再靠固定 2.5 秒补载一次。之后由 8 秒自动刷新 tick 兜底。
+        return scheduleInitialLoad(load, INITIAL_LOAD_RETRY_DELAYS)
       }, [load])
       useEffect(function () { if (tab === 'candidates' || tab === 'settings' || tab === 'proactive') load() }, [tab, load])
 
@@ -11525,7 +11769,7 @@ window.__ModuleLoader__.load({
                 key: 'path',
                 className: 'mem-nav-foot-path',
                 title: (doctor && doctor.path) || '',
-              }, doctor && doctor.path ? String(doctor.path) : '数据目录未知'),
+              }, doctor && doctor.path ? String(doctor.path) : (doctorLoaded ? '数据目录未知' : '读取中…')),
             ]),
           ]),
         ]),
@@ -11568,7 +11812,7 @@ window.__ModuleLoader__.load({
                 className: 'mem-sync' + (autoAt ? ' is-fresh' : ''),
                 title: '页面每 8 秒自动检查一次；助手工具或另一个窗口改了记忆会自动刷新',
               }, refreshing
-                ? '刷新中…'
+                ? ((!listLoaded || !candidatesLoaded) ? '加载中…' : '刷新中…')
                 : autoAt
                   ? ('已自动更新 ' + clockTime(autoAt))
                   : (refreshedAt ? ('更新于 ' + clockTime(refreshedAt)) : '')),
@@ -11581,21 +11825,21 @@ window.__ModuleLoader__.load({
           ]),
           h('div', { key: 'status', className: 'mem-statusline' }, [
             h('button', { key: 'mem', className: 'mem-chip is-clickable', onClick: function () { go('memories') } },
-              ['记忆 ', h('b', { key: 'v' }, String(activeCount))]),
+              ['记忆 ', h('b', { key: 'v' }, listLoaded ? String(activeCount) : '—')]),
             h('button', { key: 'cand', className: 'mem-chip is-clickable', onClick: function () { go('candidates') } },
-              ['待审 ', h('b', { key: 'v' }, String(candidates.length))]),
+              ['待审 ', h('b', { key: 'v' }, candidatesLoaded ? String(candidates.length) : '—')]),
             h('button', { key: 'people', className: 'mem-chip is-clickable', onClick: function () { go('wechat') } },
-              ['联系人 ', h('b', { key: 'v' }, String(contacts.length))]),
+              ['联系人 ', h('b', { key: 'v' }, contactsLoaded ? String(contacts.length) : '—')]),
             h('button', { key: 'jiri', className: 'mem-chip is-clickable', onClick: function () { go('jiri') } },
-              ['近期记日 ', h('b', { key: 'v' }, String(jiriUpcoming.length))]),
+              ['近期记日 ', h('b', { key: 'v' }, jiriLoaded ? String(jiriUpcoming.length) : '—')]),
             h('button', { key: 'daily', className: 'mem-chip is-clickable', onClick: function () { go('daily') } },
-              ['每日记忆 ', h('b', { key: 'v' }, String(dailyCount))]),
+              ['每日记忆 ', h('b', { key: 'v' }, dailyLoaded ? String(dailyCount) : '—')]),
             pendingProactive
               ? h('button', { key: 'pro', className: 'mem-chip is-clickable', onClick: function () { go('proactive') } },
                 ['主动候选 ', h('b', { key: 'v' }, String(pendingProactive))])
               : null,
             h('span', { key: 'sp', style: { flex: 1 } }),
-            systemLoading ? h('span', { key: 'load', className: 'mem-chip' }, '状态读取中…') : null,
+            (systemLoading || !systemLoaded) ? h('span', { key: 'load', className: 'mem-chip' }, '状态读取中…') : null,
           ]),
           error ? h('div', { key: 'e', style: Object.assign({}, styles.error, { margin: '10px 26px 0' }) }, error) : null,
           !error && notice ? h('div', { key: 'n', style: Object.assign({}, styles.notice, { margin: '10px 26px 0' }) }, [
@@ -11625,6 +11869,15 @@ window.__ModuleLoader__.load({
                   wechatState: wechatState,
                   jiriUpcoming: jiriUpcoming,
                   dailyCount: dailyCount,
+                  loading: {
+                    list: !listLoaded,
+                    candidates: !candidatesLoaded,
+                    contacts: !contactsLoaded,
+                    daily: !dailyLoaded,
+                    jiri: !jiriLoaded,
+                    doctor: !doctorLoaded,
+                    system: !systemLoaded,
+                  },
                   health: health,
                   healthLoading: healthLoading,
                   onNavigate: go,
@@ -11641,6 +11894,7 @@ window.__ModuleLoader__.load({
             loaded: items.length,
             hasMore: !query.trim() && listHasMore,
             loadingMore: listLoadingMore,
+            loading: !listLoaded,
             onLoadMore: loadMore,
             query: query,
             setQuery: setQuery,
@@ -11683,7 +11937,7 @@ window.__ModuleLoader__.load({
           })
           : null,
         tab === 'candidates'
-          ? h(CandidatesTab, { key: 'candidates', items: candidates, onDecide: decide, onBulk: bulk, onDistill: distillCandidates })
+          ? h(CandidatesTab, { key: 'candidates', items: candidates, loading: !candidatesLoaded, onDecide: decide, onBulk: bulk, onDistill: distillCandidates })
           : null,
         tab === 'proactive'
           ? h(ProactiveTab, {
@@ -12232,6 +12486,9 @@ window.__ModuleLoader__.load({
         MemoryPage: Page,
         MemoryPageBoundary: PageBoundary,
         NAV_GROUPS: NAV_GROUPS,
+        startProgressiveLoad: startProgressiveLoad,
+        scheduleInitialLoad: scheduleInitialLoad,
+        INITIAL_LOAD_RETRY_DELAYS: INITIAL_LOAD_RETRY_DELAYS,
         MemoriesTab: MemoriesTab,
         DailyTab: DailyTab,
         TimelineTab: TimelineTab,
